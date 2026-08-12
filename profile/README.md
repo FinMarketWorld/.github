@@ -20,7 +20,7 @@
 
 ---
 
-## About FinMarketWorld
+# About FinMarketWorld
 
 FinMarketWorld develops financial technology for discovering, comparing and accessing banking and financial products.
 
