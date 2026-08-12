@@ -40,33 +40,6 @@ Core platform capabilities include:
 
 ---
 
-## Platform Architecture
-
-```mermaid
-flowchart TD
-    USERS["Users"] --> EDGE["Web / HTTPS"]
-
-    EDGE --> NUXT["Nuxt 3<br/>SSR Frontend"]
-    EDGE --> LARAVEL["Laravel<br/>Backend"]
-
-    NUXT --> LARAVEL
-
-    LARAVEL --> POSTGRES["PostgreSQL"]
-    LARAVEL --> REDIS["Redis"]
-
-    REDIS --> WORKERS["Queue Workers"]
-
-    LARAVEL --> SERVICES["External Financial<br/>& Identity Services"]
-
-    subgraph Kubernetes
-        NUXT
-        LARAVEL
-        WORKERS
-    end
-```
-
----
-
 ## Technology
 
 | Area | Technology |
