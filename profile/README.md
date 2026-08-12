@@ -42,39 +42,18 @@ Core platform capabilities include:
 
 ## Platform Architecture
 
-FinMarketWorld is built as a multi-tenant platform with a clear separation between the public experience, application services, data layer and infrastructure.
+FinMarketWorld is built as a multi-tenant financial platform designed to support multiple markets, languages and financial services from a shared technology foundation.
 
-```mermaid
-flowchart LR
-    U["Users"]
+The platform combines:
 
-    subgraph PLATFORM["FinMarket Platform"]
-        F["Nuxt 3<br/>Web Platform"]
-        B["Laravel<br/>Application & API"]
-        W["Background<br/>Workers"]
+- **Nuxt 3** for server-rendered public applications;
+- **Laravel** for APIs, business logic and integrations;
+- **PostgreSQL** for persistent application data;
+- **Redis** for caching, queues, sessions and distributed coordination;
+- **Background workers** for asynchronous processing;
+- **External integrations** for financial, identity and supporting services.
 
-        F --> B
-        B --> W
-    end
-
-    subgraph DATA["Data & Runtime"]
-        P[("PostgreSQL")]
-        R[("Redis")]
-    end
-
-    subgraph EXT["Integrations"]
-        I["Financial &<br/>Identity Services"]
-    end
-
-    U --> F
-
-    B --> P
-    B --> R
-    W --> R
-    B --> I
-```
-
-The platform is designed to support multiple markets, languages and financial services while sharing a common application and infrastructure foundation.
+Staging and production workloads run on Kubernetes and are delivered through a GitOps workflow with Argo CD.
 
 ---
 
